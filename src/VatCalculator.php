@@ -44,6 +44,7 @@ class VatCalculator
                 'high' => 0.20,
                 'low' => 0.10,
                 'low1' => 0.13,
+                'super-reduced' => 0.049,
                 'parking' => 0.13,
             ],
         ],
@@ -69,6 +70,7 @@ class VatCalculator
                 'high' => 0.19,
                 'low' => 0.05,
                 'low1' => 0.09,
+                'super-reduced' => 0.03,
             ],
         ],
         'CZ' => [ // Czech Republic
@@ -100,6 +102,7 @@ class VatCalculator
             'rates' => [
                 'high' => 0.24,
                 'low' => 0.09,
+                'low1' => 0.13,
             ],
         ],
         'EL' => [ // Hellenic Republic (Greece)
@@ -131,7 +134,7 @@ class VatCalculator
             'rates' => [
                 'high' => 0.255,
                 'low' => 0.10,
-                'low1' => 0.14,
+                'low1' => 0.135,
             ],
         ],
         'FR' => [ // France
@@ -238,7 +241,7 @@ class VatCalculator
             'rates' => [
                 'high' => 0.21,
                 'low' => 0.05,
-                'low1' => 0.09,
+                'low1' => 0.12,
             ],
         ],
         'LU' => [ // Luxembourg
@@ -264,6 +267,7 @@ class VatCalculator
                 'high' => 0.18,
                 'low' => 0.05,
                 'low1' => 0.07,
+                'parking' => 0.12,
             ],
         ],
         'NL' => [ // Netherlands
@@ -299,7 +303,6 @@ class VatCalculator
             'rates' => [
                 'high' => 0.21,
                 'low' => 0.11,
-                'low1' => 0.09, // certain housing supplies will remain at the reduced rate of 9% during a transition period from August 2025 until 1 August 2026
             ],
         ],
         'SE' => [ // Sweden
