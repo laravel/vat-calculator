@@ -623,6 +623,23 @@ class VatCalculatorTest extends TestCase
         $this->assertEquals(0.00, $vatCalculator->getTaxValue());
     }
 
+    public function test_company_can_be_set_back_to_false()
+    {
+        $vatCalculator = new VatCalculator;
+        $vatCalculator->setBusinessCountryCode('DE');
+
+        $this->assertEquals(24.00, $vatCalculator->calculate(24.00, 'NL', null, true));
+        $this->assertEquals(29.04, $vatCalculator->calculate(24.00, 'NL', null, false));
+        $this->assertFalse($vatCalculator->isCompany());
+
+        $this->assertEquals(29.04, $vatCalculator->calculateNet(29.04, 'NL', null, true));
+        $this->assertEquals(24.00, $vatCalculator->calculateNet(29.04, 'NL', null, false));
+
+        // Without the argument the last value is kept.
+        $vatCalculator->setCompany(true);
+        $this->assertEquals(24.00, $vatCalculator->calculate(24.00, 'NL'));
+    }
+
     public function test_returns_zero_for_invalid_country_code()
     {
         $net = 24.00;
