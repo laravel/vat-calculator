@@ -686,7 +686,7 @@ class VatCalculator
             $this->setPostalCode($postalCode);
         }
 
-        if ($company && $company !== $this->isCompany()) {
+        if ($company !== null && $company !== $this->isCompany()) {
             $this->setCompany($company);
         }
 
@@ -719,7 +719,7 @@ class VatCalculator
             $this->setPostalCode($postalCode);
         }
 
-        if ($company && $company !== $this->isCompany()) {
+        if ($company !== null && $company !== $this->isCompany()) {
             $this->setCompany($company);
         }
 
