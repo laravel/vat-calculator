@@ -696,6 +696,27 @@ class VatCalculatorTest extends TestCase
         $this->assertEquals(0.19, $vatCalculator->getTaxRate());
     }
 
+    public function test_postal_code_exceptions_ignore_spaces_and_case()
+    {
+        $vatCalculator = new VatCalculator;
+
+        $this->assertEquals(0.19, $vatCalculator->getTaxRateForLocation('GB', 'BFPO 57'));
+        $this->assertEquals(0.19, $vatCalculator->getTaxRateForLocation('GB', 'BF1 2AT'));
+        $this->assertEquals(0.19, $vatCalculator->getTaxRateForLocation('GB', 'bf1 2au'));
+        $this->assertEquals(0, $vatCalculator->getTaxRateForLocation('GR', '630 86')); // Mount Athos
+        $this->assertEquals(0.24, $vatCalculator->getTaxRateForLocation('GR', '105 57')); // Athens
+    }
+
+    public function test_postal_code_exceptions_use_rate_type_of_other_country()
+    {
+        $vatCalculator = new VatCalculator;
+
+        // Domodossola uses the Italian rates.
+        $this->assertEquals(0.22, $vatCalculator->getTaxRateForLocation('CH', '3907'));
+        $this->assertEquals(0.05, $vatCalculator->getTaxRateForLocation('CH', '3907', false, 'low'));
+        $this->assertEquals(0.10, $vatCalculator->getTaxRateForLocation('CH', '3907', false, 'low1'));
+    }
+
     public function test_postal_codes_without_exceptions_get_standard_rate()
     {
         $net = 24.00;
