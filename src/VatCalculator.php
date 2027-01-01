@@ -860,6 +860,8 @@ class VatCalculator
         }
 
         if (isset($this->postalCodeExceptions[$countryCode]) && $postalCode) {
+            $postalCode = strtoupper(preg_replace('/\s+/', '', $postalCode));
+
             foreach ($this->postalCodeExceptions[$countryCode] as $postalCodeException) {
                 if (! preg_match($postalCodeException['postalCode'], $postalCode)) {
                     continue;
@@ -876,7 +878,9 @@ class VatCalculator
                     return $rate;
                 }
 
-                return $taxRules[$postalCodeException['code']]['rate'];
+                return $type
+                    ? ($taxRules[$postalCodeException['code']]['rates'][$type] ?? 0)
+                    : $taxRules[$postalCodeException['code']]['rate'];
             }
         }
 
